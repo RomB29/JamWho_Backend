@@ -21,11 +21,14 @@ const allowedOrigins = [
   process.env.FRONTEND_URL,
   process.env.FRONTEND_URL_ANDROID,
   process.env.FRONTEND_URL_PROD_MOBILE,
-  process.env.FRONTEND_URL_PROD_WEB
+  process.env.FRONTEND_URL_PROD_WEB,
+  // Origines fréquentes pour WebView Capacitor (build mobile Android/iOS)
+  'capacitor://localhost',
+  'https://localhost'
 ].filter(Boolean);
 
 // Autoriser les deux variantes jamcloud.app (avec et sans www) si l'une est configurée
-const jamcloud = 'https://www.jamcloud.app';
+const jamcloud = 'https://jamcloud.app';
 const jamcloudWww = 'https://www.jamcloud.app';
 if (allowedOrigins.includes(jamcloud) && !allowedOrigins.includes(jamcloudWww)) allowedOrigins.push(jamcloudWww);
 if (allowedOrigins.includes(jamcloudWww) && !allowedOrigins.includes(jamcloud)) allowedOrigins.push(jamcloud);

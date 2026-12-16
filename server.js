@@ -138,6 +138,7 @@ app.use('/api/messages', require('./routes/messages'));
 app.use('/api/premium', require('./routes/premium'));
 app.use('/api/stripe', require('./routes/stripe'));
 app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/public', require('./routes/public')); // mode spectateur (sans authentification)
 app.use('/notifications', require('./routes/notifications')); // même routes sans préfixe /api (front appelle /notifications, /notifications/list)
 
 // Route de test

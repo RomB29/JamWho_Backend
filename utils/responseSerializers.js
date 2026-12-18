@@ -108,6 +108,31 @@ function serializePublicProfile(profileInput, options = {}) {
 }
 
 /**
+ * Profil vu par un visiteur non connecté (mode spectateur).
+ * Volontairement plus restreint que serializePublicProfile :
+ * ni coordonnées GPS, ni userId / username, ni rayon de recherche.
+ */
+function serializeGuestProfile(profileInput) {
+  const raw = profileInput && typeof profileInput.toObject === 'function'
+    ? profileInput.toObject({ virtuals: true })
+    : { ...profileInput };
+
+  return {
+    _id: raw._id,
+    id: raw._id,
+    pseudo: raw.pseudo,
+    age: raw.age,
+    sexe: raw.sexe,
+    photos: transformPhotoUrls(raw.photos),
+    description: raw.description,
+    instruments: normalizeInstruments(raw.instruments),
+    styles: raw.styles || [],
+    media: raw.media || [],
+    locationName: raw.locationName ?? null
+  };
+}
+
+/**
  * Profil du compte connecté — pas de listes internes (likes, blocages, quotas, miroirs match).
  */
 function serializeOwnProfile(profileInput, { isPremium }) {
@@ -201,6 +226,7 @@ module.exports = {
   normalizeLocationForClient,
   publicUserSummary,
   serializePublicProfile,
+  serializeGuestProfile,
   serializeOwnProfile,
   serializeMessageDoc,
   serializeConversationOtherUser,
